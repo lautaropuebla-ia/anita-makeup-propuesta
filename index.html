@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema IA + CRM — Anita Make Up & Beauty · Lautaro Puebla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg-card: #111111;
+      --bg-elevated: #1A1A1A;
+      --text: #FFFFFF;
+      --text-secondary: #B0B0B0;
+      --text-muted: #666666;
+      --accent: #C15F3C;
+      --accent-hover: #D4724F;
+      --accent-muted: rgba(193,95,60,0.15);
+      --gradient-accent: linear-gradient(135deg, #C15F3C, #D4724F);
+      --gradient-text: linear-gradient(135deg, #C15F3C, #E8956D);
+      --border: rgba(255,255,255,0.08);
+      --border-accent: rgba(193,95,60,0.35);
+      --green: #22C55E;
+      --green-muted: rgba(34,197,94,0.12);
+      --red: #EF4444;
+      --red-muted: rgba(239,68,68,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--gradient-accent);
+      z-index: 200;
+      transition: width 0.1s;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-client { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .nav-date { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+    }
+    .container { max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    /* ── SECTION LABEL (chip naranja uppercase) ── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-muted);
+      border: 1px solid var(--border-accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .hero-title {
+      font-size: clamp(2.5rem, 7vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 640px;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border-color: var(--border-accent);
+    }
+    .card-accent { border-color: var(--border-accent); box-shadow: 0 0 40px rgba(193,95,60,0.12); }
+    .card-highlight {
+      background: linear-gradient(135deg, rgba(193,95,60,0.15), rgba(193,95,60,0.05));
+      border-color: var(--border-accent);
+    }
+    .card-green {
+      background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(34,197,94,0.02));
+      border-color: rgba(34,197,94,0.3);
+    }
+    .card-red {
+      background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.02));
+      border-color: rgba(239,68,68,0.25);
+    }
+
+    /* ── GRID ── */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    /* ── STAT NUMBERS ── */
+    .stat-number {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── QUOTE BLOCK (borde izquierdo naranja) ── */
+    .quote-block {
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 2rem;
+      background: var(--accent-muted);
+      border-radius: 0 12px 12px 0;
+      margin: 2rem 0;
+    }
+    .quote-block p {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+
+    /* ── CHECKLIST con flecha naranja → ── */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .checklist li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .checklist li::before {
+      content: "→";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .checklist li strong { color: var(--text); }
+
+    /* ── CROSS LIST ── */
+    .crosslist { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .crosslist li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .crosslist li::before {
+      content: "×";
+      color: var(--red);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .crosslist li strong { color: var(--text); }
+
+    /* ── FLOW STEPS (numerados) ── */
+    .flow { display: flex; flex-direction: column; gap: 0; }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.1rem 1.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .flow-step:first-child { border-radius: 12px 12px 0 0; }
+    .flow-step:last-child { border-radius: 0 0 12px 12px; }
+    .flow-step:not(:last-child) { border-bottom: none; }
+    .flow-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .flow-step-content { flex: 1; }
+    .flow-step-content p { font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.2rem; line-height: 1.5; }
+    .flow-step-content strong { color: var(--text); font-size: 0.95rem; }
+
+    /* ── TIMELINE con dots ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-item { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; position: relative; }
+    .timeline-dot {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      z-index: 1;
+      color: white;
+    }
+    .timeline-content { padding-top: 0.6rem; }
+    .timeline-content h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .timeline-content p { font-size: 0.88rem; color: var(--text-secondary); }
+    .timeline-week {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── TECH BADGE ── */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .tech-badge {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* ── CTA BUTTON ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gradient-accent);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem 2.25rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* ── SECTION DIVIDER ── */
+    .section-divider { width: 60px; height: 3px; background: var(--gradient-accent); border-radius: 2px; margin-bottom: 2rem; }
+
+    /* ── ICON BOX ── */
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-muted);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── PRICE ── */
+    .price-tag { font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .price-period { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem; }
+    .price-divider { width: 100%; height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+    /* ── COUNTER ── */
+    .counter-display {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── DATA TABLE ── */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .data-table th {
+      text-align: left;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table td {
+      padding: 0.85rem 1.25rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .data-table td strong { color: var(--text); font-weight: 600; }
+    .data-table td.highlight { color: var(--accent); font-weight: 700; }
+    .data-table td.green { color: var(--green); font-weight: 700; }
+    .data-table td.red { color: var(--red); font-weight: 600; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-muted); border-radius: 2px; }
+
+    /* ── FOOTER ── */
+    footer { padding: 3rem 2rem; border-top: 1px solid var(--border); text-align: center; }
+    footer p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    .animate { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .animate.visible { opacity: 1; transform: translateY(0); }
+    .animate-delay-1 { transition-delay: 0.1s; }
+    .animate-delay-2 { transition-delay: 0.2s; }
+    .animate-delay-3 { transition-delay: 0.3s; }
+    .animate-delay-4 { transition-delay: 0.4s; }
+    .animate-delay-5 { transition-delay: 0.5s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 60% 30%, rgba(193,95,60,0.07) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+    .hero-badge span { color: var(--accent); font-weight: 700; }
+
+    /* ── TEAM SIGNATURES ── */
+    .team-row { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .team-member { display: flex; flex-direction: column; gap: 0.15rem; }
+    .team-member-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .team-member-role { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+    .team-separator { width: 1px; height: 32px; background: var(--border); }
+
+    /* ── DIAGNOSIS METRIC ── */
+    .diag-metric {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .diag-metric-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      flex-shrink: 0;
+      min-width: 3.5rem;
+    }
+    .diag-metric-text { font-size: 0.88rem; color: var(--text-secondary); }
+    .diag-metric-text strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
+
+    /* ── CAPABILITY CARD ── */
+    .cap-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .cap-card:hover { transform: translateY(-3px); border-color: var(--border-accent); }
+    .cap-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text); }
+    .cap-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+    .cap-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+
+    /* ── URGENCY BANNER ── */
+    .urgency-banner {
+      background: linear-gradient(135deg, rgba(193,95,60,0.2), rgba(193,95,60,0.08));
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .urgency-banner-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .urgency-banner-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
+    .urgency-banner-text strong { color: var(--text); }
+
+    /* ── INCLUDE / EXCLUDE TAGS ── */
+    .tag-include {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--green-muted); border: 1px solid rgba(34,197,94,0.25);
+      color: var(--green); font-size: 0.75rem; font-weight: 700;
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .tag-exclude {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--red-muted); border: 1px solid rgba(239,68,68,0.2);
+      color: var(--red); font-size: 0.75rem; font-weight: 700;
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    /* ── SCOPE ROW ── */
+    .scope-row {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1rem;
+      padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .scope-row:last-child { border-bottom: none; }
+    .scope-row-label { font-size: 0.9rem; color: var(--text); font-weight: 500; flex: 1; }
+    .scope-row-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    /* ── PAYMENT STEPS ── */
+    .payment-step {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .payment-step:first-child { border-radius: 12px 12px 0 0; }
+    .payment-step:last-child { border-radius: 0 0 12px 12px; }
+    .payment-step:not(:last-child) { border-bottom: none; }
+    .payment-step-num {
+      width: 36px; height: 36px; min-width: 36px;
+      border-radius: 50%; background: var(--gradient-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .payment-step-label { font-size: 0.88rem; color: var(--text-secondary); }
+    .payment-step-amount { font-size: 1.3rem; font-weight: 900; color: var(--text); letter-spacing: -0.03em; margin-left: auto; }
+
+    /* ── SOPORTE MENSUAL CARD ── */
+    .soporte-card {
+      background: linear-gradient(135deg, rgba(193,95,60,0.12), rgba(193,95,60,0.04));
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 0 40px rgba(193,95,60,0.1);
+    }
+    .soporte-card-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem; padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-accent);
+    }
+    .soporte-price-inline {
+      font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+      background: var(--gradient-text);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .soporte-price-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+    /* ── PROYECCION CIERRE ── */
+    .proyeccion-item {
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      padding: 1.5rem; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 14px;
+      transition: border-color 0.3s ease;
+    }
+    .proyeccion-item:hover { border-color: var(--border-accent); }
+    .proyeccion-dot {
+      width: 40px; height: 40px; min-width: 40px;
+      border-radius: 50%; background: var(--gradient-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .proyeccion-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text); }
+    .proyeccion-content p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; }
+    .proyeccion-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+    }
+
+    /* ── DATA INSIGHT CARD (para sección #datos) ── */
+    .data-insight {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+    .data-insight:hover { border-color: var(--border-accent); }
+    .data-insight-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .data-insight h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .data-insight p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.85rem 1.25rem; }
+      .nav-date { display: none; }
+      section { padding: 6rem 1.25rem 3rem; min-height: auto; }
+      .card { padding: 1.5rem; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .counter-display { white-space: normal; }
+    }
+    @media (max-width: 600px) {
+      .payment-step { flex-direction: column; align-items: flex-start; }
+      .payment-step-amount { margin-left: 0; }
+      .team-row { gap: 1rem; }
+      .team-separator { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lautaro Puebla · Alapar</div>
+  <div class="nav-client">Anita Make Up & Beauty</div>
+  <div class="nav-date">Mayo 2026</div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     1. HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="animate">
+      <div class="hero-badge">
+        <span>Propuesta Comercial</span>
+      </div>
+    </div>
+
+    <div class="animate animate-delay-1" style="margin-bottom: 2.5rem;">
+      <div class="team-row">
+        <div class="team-member">
+          <span class="team-member-name">Lautaro Puebla</span>
+          <span class="team-member-role">Consultor IA para Atención al Cliente y Ventas</span>
+        </div>
+        <div class="team-separator"></div>
+        <div class="team-member">
+          <span class="team-member-name">Paula Muñoz Ricciardi</span>
+          <span class="team-member-role">Alapar Consultora</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="hero-title animate animate-delay-2">
+      Sistema de Atención<br>
+      y Ventas con IA<br>
+      <span class="gradient-text">para Anita Make Up & Beauty</span>
+    </h1>
+
+    <p class="lead animate animate-delay-3">
+      Automatizar la recepción de consultas y organizar la cartera de clientes — sin sumar estructura fija.
+    </p>
+
+    <div class="animate animate-delay-4">
+      <div class="tech-grid">
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     2. DIAGNÓSTICO
+══════════════════════════════════════════ -->
+<section id="diagnostico" style="background: radial-gradient(ellipse at 30% 60%, rgba(193,95,60,0.04) 0%, transparent 55%);">
+  <div class="container">
+    <div class="section-label animate">Diagnóstico del negocio</div>
+    <h2 class="section-title animate animate-delay-1">
+      El punto de<br>
+      <span class="gradient-text">partida</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      El problema no es la demanda — es la capacidad operativa para atenderla sin depender de la disponibilidad personal de Ana.
+    </p>
+
+    <div class="section-divider animate animate-delay-2"></div>
+
+    <h3 style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;" class="animate animate-delay-2">Operación actual</h3>
+
+    <div class="grid-2 animate animate-delay-3" style="margin-bottom: 2rem;">
+      <div class="diag-metric">
+        <div class="diag-metric-num">30+</div>
+        <div class="diag-metric-text">
+          <strong>Consultas por día en picos</strong>
+          Gestionadas solo por WhatsApp en lanzamientos y temporada alta
+        </div>
+      </div>
+      <div class="diag-metric">
+        <div class="diag-metric-num">3</div>
+        <div class="diag-metric-text">
+          <strong>Cursos por semana</strong>
+          10 inscriptos por camada — capacidad llena en las últimas 5 consecutivas
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;" class="animate animate-delay-3">Brechas detectadas</h3>
+
+    <div class="animate animate-delay-4" style="margin-bottom: 2rem;">
+      <div class="card card-red">
+        <ul class="crosslist">
+          <li><strong>Cobertura limitada a horario laboral.</strong> Las consultas entran las 24 horas, precisamente cuando Ana está en eventos y no puede responder.</li>
+          <li><strong>Sin sistema centralizado.</strong> WhatsApp manual genera olvidos, información incorrecta y leads sin seguimiento.</li>
+          <li><strong>Sin historial ni métricas.</strong> Inscripciones en planillas, sin CRM — sin datos de conversión por tipo de cliente.</li>
+          <li><strong>La operación depende 100% de la disponibilidad personal.</strong> Sin Ana, el negocio se frena.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;" class="animate animate-delay-4">Ventana de oportunidad</h3>
+
+    <div class="animate animate-delay-4" style="margin-bottom: 2rem;">
+      <div class="urgency-banner">
+        <div class="urgency-banner-icon">&#9888;</div>
+        <div class="urgency-banner-text">
+          La temporada alta de septiembre a noviembre concentra el mayor volumen de consultas — clientes de servicios, novias, quinceañeras, alumnas de cursos. Con 4 a 6 semanas de implementación, el sistema debe estar operativo antes de julio para captar ese flujo completo.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 animate animate-delay-5">
+      <div class="card card-accent" style="text-align: center;">
+        <div class="stat-number">Mayo</div>
+        <div class="stat-label">Inicio</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="stat-number">6 sem</div>
+        <div class="stat-label">Implementación</div>
+      </div>
+      <div class="card card-green" style="text-align: center;">
+        <div class="stat-number">Julio</div>
+        <div class="stat-label">Sistema operativo para temporada alta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     3. COSTO DE LA INACCIÓN
+══════════════════════════════════════════ -->
+<section id="costo" style="background: radial-gradient(ellipse at 50% 50%, rgba(193,95,60,0.06) 0%, transparent 70%);">
+  <div class="container">
+    <div class="section-label animate">Costo de la inacción</div>
+    <h2 class="section-title animate animate-delay-1">
+      Lo que se pierde<br>
+      <span class="gradient-text">cada año sin sistema</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      Sin respuesta a tiempo y sin proceso de captación, hay ingresos que nunca llegan. Números conservadores del negocio actual.
+    </p>
+
+    <div class="animate animate-delay-3" style="overflow-x: auto; margin-bottom: 2.5rem;">
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fuente de pérdida</th>
+              <th>Supuesto</th>
+              <th>Pérdida anual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Clientes de eventos perdidos</strong></td>
+              <td style="font-size: 0.82rem; color: var(--text-muted);">20 consultas/mes × 30% sin respuesta a tiempo × USD 200 × 3 meses</td>
+              <td class="highlight">USD $3.600</td>
+            </tr>
+            <tr>
+              <td><strong>Inscriptos perdidos en cursos</strong></td>
+              <td style="font-size: 0.82rem; color: var(--text-muted);">2 inscriptos × 5 lanzamientos/año × USD 270</td>
+              <td class="highlight">USD $2.700</td>
+            </tr>
+            <tr style="background: rgba(193,95,60,0.06);">
+              <td><strong>Total estimado</strong></td>
+              <td style="font-size: 0.82rem; color: var(--text-muted);">Escenario conservador</td>
+              <td class="highlight" style="font-size: 1.1rem; color: var(--accent);">USD $6.300/año</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="animate animate-delay-4" style="text-align: center; margin-bottom: 1.5rem;">
+      <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 1rem;">Ingresos perdidos por año</p>
+      <div class="counter-display" id="counter-costo" data-target="6300">USD $0</div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.75rem;">Equivalente aproximado: <strong style="color: var(--text);">ARS 7.500.000/año</strong></p>
+    </div>
+
+    <div class="quote-block animate animate-delay-5" style="margin-top: 2rem;">
+      <p>El acompañamiento mensual cuesta USD $250. La pérdida anual supera <span class="gradient-text">25 veces ese valor.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     4. LA SOLUCIÓN
+══════════════════════════════════════════ -->
+<section id="solucion" style="background: radial-gradient(ellipse at 70% 40%, rgba(193,95,60,0.05) 0%, transparent 55%);">
+  <div class="container">
+    <div class="section-label animate">La solución</div>
+    <h2 class="section-title animate animate-delay-1">
+      Agente IA y CRM<br>
+      <span class="gradient-text">integrados como un sistema</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      Dos componentes integrados: un agente IA que conversa por WhatsApp y Kommo, el CRM donde queda registrado cada cliente, conversación, turno y curso en un solo lugar.
+    </p>
+
+    <div class="section-divider animate animate-delay-2"></div>
+
+    <div class="grid-3 animate animate-delay-3">
+      <div class="cap-card">
+        <div class="cap-icon">&#128338;</div>
+        <h4>Atención sin horario</h4>
+        <p>Responde consultas de cursos, servicios y productos las 24 horas. Sin demoras, sin errores de información.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#128269;</div>
+        <h4>Calificación de leads</h4>
+        <p>Identifica el tipo de cliente (servicios, cursos, productos) y registra fecha, presupuesto y contexto antes de pasar el caso a una persona.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#128197;</div>
+        <h4>Agendamiento automático</h4>
+        <p>Propone disponibilidades y confirma turnos sin idas y vueltas.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#128101;</div>
+        <h4>Escalado a humano</h4>
+        <p>Transfiere a Ana o la asistente con el contexto completo cuando el caso lo requiere.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">&#128214;</div>
+        <h4>Información centralizada</h4>
+        <p>Cursos, modalidades, precios y productos siempre actualizados — la misma respuesta correcta para cada cliente.</p>
+      </div>
+      <div class="cap-card" style="border-color: var(--border-accent); background: linear-gradient(135deg, rgba(193,95,60,0.08), transparent);">
+        <div class="cap-icon">&#128640;</div>
+        <h4>Seguimiento proactivo <span style="font-size: 0.7rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Upgrade futuro</span></h4>
+        <p>Reactivación de leads fríos por WhatsApp con plantillas Meta. Se cotiza aparte.</p>
+      </div>
+    </div>
+
+    <div class="quote-block animate animate-delay-4" style="margin-top: 2.5rem;">
+      <p>El objetivo no es reemplazar a la asistente — es librarla de las tareas mecánicas para que pueda enfocarse en lo que genera <span class="gradient-text">valor real.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     5. CÓMO FUNCIONA (flow numerado)
+══════════════════════════════════════════ -->
+<section id="detalle">
+  <div class="container">
+    <div class="section-label animate">Cómo funciona</div>
+    <h2 class="section-title animate animate-delay-1">
+      El flujo de<br>
+      <span class="gradient-text">una consulta</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      Cada consulta que entra por WhatsApp pasa por el mismo proceso automático, sin importar el horario.
+    </p>
+
+    <div class="flow animate animate-delay-3" style="margin-bottom: 3rem;">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-step-content">
+          <strong>Consulta entra por WhatsApp</strong>
+          <p>El agente responde en segundos, a cualquier hora.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-step-content">
+          <strong>Identifica tipo de cliente y califica</strong>
+          <p>Servicios, cursos o productos. Recopila fecha, presupuesto y contexto antes de pasar el caso a una persona.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-step-content">
+          <strong>Agenda o escala</strong>
+          <p>Si califica, agenda directo. Si requiere decisión humana, transfiere con el contexto completo.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-step-content">
+          <strong>Todo queda registrado en Kommo</strong>
+          <p>Cada cliente con historial completo: consultas, inscripciones, turnos, productos.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-step-content">
+          <strong>Tablero completo cada mañana</strong>
+          <p>Quién agendó, quién está en seguimiento, qué curso tiene lugares — en un solo lugar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 animate animate-delay-4">
+      <div class="card card-red">
+        <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--red); text-transform: uppercase; letter-spacing: 0.06em;">Hoy</h3>
+        <ul class="crosslist">
+          <li>Un cliente consulta a la noche y <strong>no recibe respuesta hasta el día siguiente</strong> — en ese intervalo, elige a otro proveedor</li>
+          <li>En los lanzamientos, el volumen de mensajes <strong>supera la capacidad de respuesta</strong></li>
+          <li><strong>Sin métricas:</strong> no hay datos de leads, conversión ni fuente</li>
+          <li>La operación <strong>depende 100% de la presencia de Ana</strong></li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em;">Con el sistema</h3>
+        <ul class="checklist">
+          <li>Respuesta en segundos, lead calificado y <strong>agenda lista para Ana al día siguiente</strong></li>
+          <li>Los lanzamientos escalan: <strong>el agente atiende múltiples consultas simultáneas</strong></li>
+          <li>Dashboard con <strong>datos reales:</strong> leads, conversión por segmento, cursos por camada</li>
+          <li>La operación <strong>funciona sin requerir presencia constante</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     6. INTELIGENCIA DEL NEGOCIO (#datos)
+══════════════════════════════════════════ -->
+<section id="datos" style="background: radial-gradient(ellipse at 40% 50%, rgba(193,95,60,0.04) 0%, transparent 55%);">
+  <div class="container">
+    <div class="section-label animate">Inteligencia del negocio</div>
+    <h2 class="section-title animate animate-delay-1">
+      Los datos que hoy<br>
+      <span class="gradient-text">no existen</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      El sistema captura automáticamente lo que hoy no existe: la operación pasa de gestionar por intuición a gestionar con datos reales.
+    </p>
+
+    <div class="section-divider animate animate-delay-2"></div>
+
+    <div class="grid-2 animate animate-delay-3" style="margin-bottom: 2.5rem;">
+      <div class="data-insight">
+        <div class="data-insight-label">Volumen</div>
+        <h4>Consultas por día y picos horarios</h4>
+        <p>Detalle de demanda por hora y día — base para decidir lanzamientos y promociones.</p>
+      </div>
+      <div class="data-insight">
+        <div class="data-insight-label">Segmentación</div>
+        <h4>Tipo de cliente y fuente</h4>
+        <p>Cada contacto etiquetado por servicio, curso o producto y por canal de origen (Instagram, referido, búsqueda).</p>
+      </div>
+      <div class="data-insight">
+        <div class="data-insight-label">Conversión</div>
+        <h4>Motivo de no cierre</h4>
+        <p>Precio, fecha, disponibilidad, decisión postergada. Datos accionables para ajustar oferta.</p>
+      </div>
+      <div class="data-insight">
+        <div class="data-insight-label">Cartera</div>
+        <h4>Estado de cada contacto</h4>
+        <p>Toda la cartera segmentada y actualizada en tiempo real: activos, en seguimiento, leads tibios.</p>
+      </div>
+    </div>
+
+    <div class="animate animate-delay-4" style="margin-bottom: 1.5rem;">
+      <div class="card card-highlight">
+        <p style="font-size: 0.72rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;">Oportunidad a futuro</p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7;">
+          Con la cartera segmentada, es posible activar campañas dirigidas a contactos específicos (ex-alumnas, leads tibios, clientes inactivos) mediante plantillas Meta de WhatsApp. <strong style="color: var(--text);">No incluido en el setup</strong> — se cotiza aparte cuando se quiera activar.
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-block animate animate-delay-5">
+      <p>Hoy no se sabe cuántos clientes consultan por semana, qué porcentaje cierra ni de dónde vienen. Con el sistema, esa <span class="gradient-text">información existe desde el primer mes.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     7. ALCANCE DEL PROYECTO
+══════════════════════════════════════════ -->
+<section id="alcance" style="background: radial-gradient(ellipse at 60% 40%, rgba(193,95,60,0.04) 0%, transparent 55%);">
+  <div class="container">
+    <div class="section-label animate">Alcance del proyecto</div>
+    <h2 class="section-title animate animate-delay-1">
+      Qué incluye<br>
+      <span class="gradient-text">esta propuesta</span>
+    </h2>
+
+    <div class="grid-2 animate animate-delay-2">
+      <div class="card" style="padding: 0;">
+        <div style="padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border);">
+          <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.5rem;">
+            <span class="tag-include">Incluido</span> en el setup
+          </h3>
+        </div>
+        <div class="scope-row">
+          <div>
+            <div class="scope-row-label">Agente IA para WhatsApp</div>
+            <div class="scope-row-desc">Configurado para servicios, cursos y productos</div>
+          </div>
+        </div>
+        <div class="scope-row">
+          <div>
+            <div class="scope-row-label">Integración con Kommo</div>
+            <div class="scope-row-desc">Historial completo de cada cliente registrado automáticamente</div>
+          </div>
+        </div>
+        <div class="scope-row">
+          <div>
+            <div class="scope-row-label">Flujos de calificación y agendamiento</div>
+            <div class="scope-row-desc">Personalizados para cada tipo de cliente del negocio</div>
+          </div>
+        </div>
+        <div class="scope-row">
+          <div>
+            <div class="scope-row-label">Capacitación a Ana y la asistente</div>
+            <div class="scope-row-desc">Uso del CRM y supervisión del agente</div>
+          </div>
+        </div>
+        <div class="scope-row">
+          <div>
+            <div class="scope-row-label">Acompañamiento mensual</div>
+            <div class="scope-row-desc">Mantenimiento, ajustes y supervisión continua</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="padding: 0; margin-bottom: 1.25rem;">
+          <div style="padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border);">
+            <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.5rem;">
+              <span class="tag-exclude">No incluido</span> — se paga aparte
+            </h3>
+          </div>
+          <div class="scope-row">
+            <div>
+              <div class="scope-row-label">Licencia Kommo</div>
+              <div class="scope-row-desc">USD $250/año por usuario — pago directo al proveedor</div>
+            </div>
+          </div>
+          <div class="scope-row">
+            <div>
+              <div class="scope-row-label">Mensajes salientes proactivos</div>
+              <div class="scope-row-desc">Plantillas Meta con costo por envío — se cotiza aparte</div>
+            </div>
+          </div>
+          <div class="scope-row">
+            <div>
+              <div class="scope-row-label">Página web</div>
+              <div class="scope-row-desc">Fuera del alcance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="urgency-banner animate animate-delay-3">
+          <div class="urgency-banner-icon">&#128161;</div>
+          <div class="urgency-banner-text">
+            <strong>Por qué Kommo:</strong> mantiene la cuenta de WhatsApp Business actual y el catálogo existente. No requiere migrar a la versión empresarial que cobra por mensaje.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     8. CRONOGRAMA (timeline con dots)
+══════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-label animate">Cronograma</div>
+    <h2 class="section-title animate animate-delay-1">
+      De la confirmación al<br>
+      <span class="gradient-text">sistema operativo: 4 a 6 semanas</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      Iniciando en mayo, el sistema puede estar operativo en julio — antes del pico de consultas.
+    </p>
+
+    <div class="grid-2 animate animate-delay-3">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-week">Semanas 1–2</div>
+            <h3>Relevamiento y setup del CRM</h3>
+            <p>Configuración de Kommo, carga de contactos y estructura de la cartera.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-week">Semanas 2–3</div>
+            <h3>Construcción del agente IA</h3>
+            <p>Flujos de respuesta para servicios, cursos y productos — personalizados al tono del negocio.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-week">Semanas 3–4</div>
+            <h3>Integración y pruebas</h3>
+            <p>Conexión agente IA — WhatsApp — Kommo. Pruebas con casos reales y ajustes finos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <div class="timeline-week">Semanas 4–6</div>
+            <h3>Capacitación y puesta en marcha</h3>
+            <p>Capacitación a Ana y la asistente. Activación del sistema y soporte intensivo la primera semana.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card card-accent" style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem;">Objetivo</div>
+          <div class="stat-number">Julio 2026</div>
+          <div class="stat-label" style="margin-top: 0.5rem;">Sistema operativo para temporada alta</div>
+        </div>
+
+        <div class="card card-green" style="text-align: center;">
+          <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 0.5rem;">Ventana crítica</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">Cada semana de demora es una ventana de captación que no vuelve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     9. INVERSIÓN
+══════════════════════════════════════════ -->
+<section id="inversion" style="background: radial-gradient(ellipse at 50% 50%, rgba(193,95,60,0.06) 0%, transparent 60%);">
+  <div class="container">
+    <div class="section-label animate">Inversión</div>
+    <h2 class="section-title animate animate-delay-1">
+      Propuesta<br>
+      <span class="gradient-text">económica completa</span>
+    </h2>
+
+    <div class="grid-2 animate animate-delay-2" style="margin-bottom: 2rem;">
+      <div class="card card-accent">
+        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem;">Setup del sistema</div>
+        <div class="price-tag gradient-text">USD $1.900</div>
+        <div class="price-period">Incluye todo lo necesario para poner el sistema en marcha</div>
+        <div class="price-divider"></div>
+        <ul class="checklist">
+          <li>Agente IA configurado para Anita Make Up &amp; Beauty</li>
+          <li>Kommo integrado y operativo con la cartera de clientes</li>
+          <li>Flujos personalizados para novias, cursos y productos</li>
+          <li>Capacitación a Ana y la asistente</li>
+          <li>Soporte durante toda la implementación</li>
+        </ul>
+        <div class="price-divider"></div>
+        <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem;">Plan de pago</div>
+        <div class="payment-step">
+          <div class="payment-step-num">1</div>
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 600; color: var(--text);">Primera cuota — al confirmar</div>
+            <div class="payment-step-label">Inicio del proyecto y relevamiento</div>
+          </div>
+          <div class="payment-step-amount">USD $950</div>
+        </div>
+        <div class="payment-step">
+          <div class="payment-step-num">2</div>
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 600; color: var(--text);">Segunda cuota — al mes siguiente</div>
+            <div class="payment-step-label">Durante el proceso de implementación</div>
+          </div>
+          <div class="payment-step-amount">USD $950</div>
+        </div>
+      </div>
+
+      <div class="soporte-card animate animate-delay-3">
+        <div class="soporte-card-header">
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem;">Acompañamiento mensual</div>
+            <div class="soporte-price-inline">USD $250<span style="font-size: 1rem; background: none; -webkit-text-fill-color: var(--text-muted); color: var(--text-muted); font-weight: 500;">/mes</span></div>
+            <div class="soporte-price-sub">Desde el mes 1 — sin contrato de permanencia</div>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Mantenimiento continuo del agente IA y de Kommo</strong> — monitoreo, ajustes técnicos, resolución de errores</li>
+          <li><strong>Consultas ilimitadas</strong> — cualquier duda, mejora o problema sin costo adicional</li>
+          <li><strong>Mejoras iterativas</strong> — los flujos del agente se ajustan en base a las conversaciones reales detectadas cada mes</li>
+          <li><strong>Actualizaciones ante cambios en el negocio:</strong> nuevos cursos, cambios de precios, promociones, lanzamientos, eventos especiales</li>
+          <li><strong>Reportes periódicos de performance</strong> — consultas atendidas, leads calificados, agenda generada, errores detectados</li>
+          <li><strong>Soporte prioritario en temporada alta</strong> (sept-nov) — atención preferente para que el sistema opere sin fricciones en el pico de novias</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;" class="animate animate-delay-3">Herramienta que se paga directo al proveedor</h3>
+
+    <div class="animate animate-delay-3">
+      <div class="card" style="padding: 1.25rem 1.75rem;">
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">
+          <strong style="color: var(--text);">Licencia Kommo:</strong> USD $250/año por usuario, abonado directo al proveedor.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     10. CIERRE — PROYECCIÓN DE RESULTADOS (#cta)
+══════════════════════════════════════════ -->
+<section id="cta" style="background: radial-gradient(ellipse at 50% 40%, rgba(193,95,60,0.08) 0%, transparent 60%);">
+  <div class="container">
+    <div class="section-label animate">Proyección de resultados</div>
+    <h2 class="section-title animate animate-delay-1">
+      Lo que cambia<br>
+      <span class="gradient-text">a partir de julio</span>
+    </h2>
+    <p class="lead animate animate-delay-2">
+      Cambia la estructura del negocio: de uno que depende de la disponibilidad personal a uno que funciona con o sin ella.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3rem;" class="animate animate-delay-3">
+      <div class="proyeccion-item">
+        <div class="proyeccion-dot">1</div>
+        <div class="proyeccion-content">
+          <div class="proyeccion-label">En 4 a 6 semanas</div>
+          <h4>Sistema operativo. Atención sin horario desde el primer día.</h4>
+          <p>Cartera ordenada en Kommo. Ana y la asistente arrancan el día con el tablero completo y sin mensajes acumulados.</p>
+        </div>
+      </div>
+      <div class="proyeccion-item">
+        <div class="proyeccion-dot">2</div>
+        <div class="proyeccion-content">
+          <div class="proyeccion-label">Julio — temporada alta</div>
+          <h4>Captación sin pérdida de leads por tiempo de respuesta.</h4>
+          <p>Cada consulta recibe respuesta inmediata y queda calificada. El sistema captura el flujo completo de sept-nov.</p>
+        </div>
+      </div>
+      <div class="proyeccion-item">
+        <div class="proyeccion-dot">3</div>
+        <div class="proyeccion-content">
+          <div class="proyeccion-label">A 3–6 meses</div>
+          <h4>Datos reales para decisiones de negocio.</h4>
+          <p>Qué convierte más, qué horarios concentran demanda, qué canal trae mejores clientes. Operación por datos, no por intuición.</p>
+        </div>
+      </div>
+      <div class="proyeccion-item" style="border-color: var(--border-accent); background: linear-gradient(135deg, rgba(193,95,60,0.1), var(--bg-elevated));">
+        <div class="proyeccion-dot">4</div>
+        <div class="proyeccion-content">
+          <div class="proyeccion-label">Año completo</div>
+          <h4>La operación diaria no depende de la presencia de Ana.</h4>
+          <p>Ana se enfoca en los servicios de mayor valor. En períodos de baja demanda, la desconexión es posible por primera vez.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate animate-delay-4" style="text-align: center; padding: 3rem 2rem; background: radial-gradient(ellipse at 50% 50%, rgba(193,95,60,0.08) 0%, transparent 70%); border-radius: 20px; border: 1px solid var(--border-accent);">
+      <h3 style="font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em;">
+        Anita Make Up &amp; Beauty<br>
+        <span class="gradient-text">lista para la temporada alta 2026</span>
+      </h3>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-weight: 700; color: var(--text); font-size: 0.9rem; margin-bottom: 0.6rem;">Anita Make Up &amp; Beauty — Ana Lucia Reyes · Mendoza, Argentina</p>
+  <p>Propuesta presentada por <strong style="color: var(--text);">Lautaro Puebla</strong> y <strong style="color: var(--text);">Paula Munoz Ricciardi (Alapar Consultora)</strong></p>
+  <p style="margin-top: 1rem;"><a href="mailto:lautaropuebla1@gmail.com">lautaropuebla1@gmail.com</a></p>
+  <p style="margin-top: 1.5rem; font-size: 0.72rem; color: var(--text-muted);">Propuesta confidencial — Mayo 2026</p>
+</footer>
+
+<script>
+  // ── PROGRESS BAR ──
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // ── INTERSECTION OBSERVER — scroll animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    if (!target) return;
+    const duration = 2200;
+    const step = target / (duration / 16);
+    let current = 0;
+    // Lock width before animation to prevent layout shift
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = 'USD $' + Math.floor(current).toLocaleString('es-AR');
+    }, 16);
+  }
+
+  // Pre-render final value to measure width, then reset to zero
+  const counterEl = document.getElementById('counter-costo');
+  if (counterEl) {
+    counterEl.textContent = 'USD $6.300';
+    const finalWidth = counterEl.getBoundingClientRect().width;
+    counterEl.style.minWidth = finalWidth + 'px';
+    counterEl.textContent = 'USD $0';
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>
